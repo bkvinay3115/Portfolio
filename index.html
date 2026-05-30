@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinay B K | Portfolio</title>
+
+    <meta name="description"
+        content="Vinay B K - MCA Graduate and Full Stack Developer specializing in Django, and modern web applications.">
+    <meta name="keywords" content="Vinay B K, Full Stack Developer, Django Developer, MCA Graduate, Python Developer">
+    <meta name="author" content="Vinay B K">
+
+    <link rel="icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #0f172a;
+            --card: #111827;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #1e293b;
+        }
+
+        .light {
+            --bg: #fff;
+            --card: #f8fafc;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            transition: .3s
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(15, 23, 42, .85);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            transition: .3s
+        }
+
+        .nav-links a:hover {
+            color: var(--primary)
+        }
+
+        .toggle {
+            cursor: pointer;
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center
+        }
+
+        .hero-content {
+            max-width: 800px
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1
+        }
+
+        .hero span {
+            color: var(--primary)
+        }
+
+        .hero p {
+            margin-top: 20px;
+            color: var(--muted);
+            font-size: 1.1rem;
+            line-height: 1.8
+        }
+
+        .btns {
+            margin-top: 30px
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: 600;
+            transition: all .3s ease
+        }
+
+        .btn:hover {
+            transform: translateY(-3px)
+        }
+
+        .primary {
+            background: var(--primary);
+            color: white
+        }
+
+        .secondary {
+            border: 1px solid var(--border);
+            color: var(--text)
+        }
+
+        section {
+            padding: 100px 0
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            margin-bottom: 40px
+        }
+
+        .grid {
+            display: grid;
+            gap: 25px
+        }
+
+        .skills {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr))
+        }
+
+        .skill,
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border)
+        }
+
+        .skill {
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            transition: .3s
+        }
+
+        .skill:hover,
+        .card:hover {
+            transform: translateY(-5px)
+        }
+
+        .projects {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 18px;
+            transition: .3s
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--primary);
+            text-decoration: none
+        }
+
+        #education .card {
+            margin-bottom: 20px
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--muted)
+        }
+
+        .fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: .8s
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        @media(max-width:768px) {
+            .hero h1 {
+                font-size: 2.8rem
+            }
+
+            .nav-links {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">Vinay B K</div>
+            <div class="nav-links">
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button class="toggle" onclick="toggleTheme()">🌙</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container hero-content fade">
+            <h1>Hi, I'm <span>Vinay B K</span></h1>
+            <h2 style="margin-top:15px;">MCA Graduate • Full Stack Developer</h2>
+            <p>
+                MCA graduate and Full Stack Developer passionate about building scalable web applications using Python,
+                Django, and modern databases. Experienced in designing, developing, and deploying
+                real-world web solutions with a strong focus on user experience, performance, and problem-solving.
+            </p>
+            <div class="btns">
+                <a href="#projects" class="btn primary">View Projects</a>
+                <a href="https://github.com/bkvinay3115" target="_blank" class="btn secondary">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container fade">
+            <h2 class="section-title">Skills</h2>
+            <div class="grid skills">
+                <div class="skill">Python</div>
+                <div class="skill">Django</div>
+                <div class="skill">HTML5</div>
+                <div class="skill">CSS3</div>
+                <div class="skill">JavaScript</div>
+                <div class="skill">Bootstrap</div>
+                <div class="skill">MySQL</div>
+                <div class="skill">GitHub</div>
+                <div class="skill">Vercel</div>
+                <div class="skill">Render</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container fade">
+            <h2 class="section-title">Projects</h2>
+
+            <div class="grid projects">
+
+                <div class="card">
+                    <h3 class="project-title">E-Commerce Website</h3>
+                    <p>Developed a full-featured e-commerce platform using Django, HTML, CSS, JavaScript, and SQLite.
+                        Implemented secure authentication, product management, shopping cart functionality, and order
+                        processing.</p>
+                    <ul style="margin-top:10px;padding-left:20px;color:var(--muted);">
+                        <li>Implemented 10+ product categories</li>
+                        <li>Secure user authentication system</li>
+                        <li>Dynamic cart and checkout workflow</li>
+                    </ul>
+                    <a href="https://bkvinay3115.pythonanywhere.com" target="_blank" class="project-link">View Project
+                        →</a><br>
+                    <a href="https://github.com/bkvinay3115/E-Commerce-Website" target="_blank"
+                        class="project-link">Source Code →</a>
+                </div>
+
+                <div class="card">
+                    <h3 class="project-title">Smart Service Platform</h3>
+                    <p>Built a responsive service booking platform enabling users to request, manage, and track services
+                        efficiently through an intuitive interface.</p>
+                    <ul style="margin-top:10px;padding-left:20px;color:var(--muted);">
+                        <li>Responsive mobile-friendly design</li>
+                        <li>Service request management system</li>
+                        <li>Modern UI with smooth navigation</li>
+                    </ul>
+                    <a href="https://smart-service-iota.vercel.app/" target="_blank" class="project-link">View Project
+                        →</a><br>
+                    <a href="https://github.com/bkvinay3115/Smart-Service" target="_blank" class="project-link">Source
+                        Code →</a>
+                </div>
+
+                <div class="card">
+                    <h3 class="project-title">Smart Tutor Platform</h3>
+                    <p>Developed an online tutor hiring platform using Django that allows students to find tutors, book
+                        sessions, and manage learning activities.</p>
+                    <ul style="margin-top:10px;padding-left:20px;color:var(--muted);">
+                        <li>Tutor search and booking system</li>
+                        <li>User-friendly dashboard interface</li>
+                        <li>Secure registration and login features</li>
+                    </ul>
+                    <a href="https://tutor-hiring.onrender.com/" target="_blank" class="project-link">View Project
+                        →</a><br>
+                    <a href="https://github.com/bkvinay3115/Tutor-Hiring" target="_blank" class="project-link">Source
+                        Code →</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container fade">
+            <h2 class="section-title">Education</h2>
+
+            <div class="card">
+                <h3>Master of Computer Applications (MCA)</h3>
+                <p style="margin-top:10px;color:var(--muted);">East Point College Of Higher Education • 2026</p>
+            </div>
+
+            <div class="card">
+                <h3>Bachelor of Computer Applications (BCA)</h3>
+                <p style="margin-top:10px;color:var(--muted);">Nandi Institute of Management and Science • 2024</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container fade">
+            <h2 class="section-title">Contact</h2>
+
+            <div class="card">
+                <p><strong>Email:</strong>
+                    <a href="mailto:bkvinay3115@email.com" style="color:var(--primary);">bkvinay3115@email.com</a>
+                </p>
+
+                <p style="margin-top:10px;"><strong>Contact Number:</strong>
+                    <a href="tel:+917022955501" style="color:var(--primary);">+91 7022955501</a>
+                </p>
+
+                <p style="margin-top:10px;"><strong>Location:</strong> Ballari, Karnataka, India</p>
+
+                <p style="margin-top:10px;"><strong>GitHub:</strong>
+                    <a href="https://github.com/bkvinay3115" target="_blank"
+                        style="color:var(--primary);">github.com/bkvinay3115</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>
+                © 2026 Vinay B K | Full Stack Developer
+            </p>
+            <div style="margin-top:15px;">
+                <a href="https://github.com/bkvinay3115" target="_blank"
+                    style="color:var(--primary);font-size:22px;margin:0 10px;"><i class="fab fa-github"></i></a>
+                <a href="mailto:bkvinay3115@email.com" style="color:var(--primary);font-size:22px;margin:0 10px;"><i
+                        class="fas fa-envelope"></i></a>
+                <a href="tel:+917022955501" style="color:var(--primary);font-size:22px;margin:0 10px;"><i
+                        class="fas fa-phone"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle("light");
+            const btn = document.querySelector(".toggle");
+            btn.textContent = document.body.classList.contains("light") ? "☀️" : "🌙";
+        }
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+            });
+        });
+
+        document.querySelectorAll(".fade").forEach(el => observer.observe(el));
+    </script>
+
+</body>
+
+</html>
